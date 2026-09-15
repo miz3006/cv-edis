@@ -25,7 +25,7 @@ export default function Home() {
           }}
         >
           <div
-            className="grid grid-cols-1 md:grid-cols-2"
+            className="hero-grid grid grid-cols-1 md:grid-cols-2"
             style={{ flex: 1, minHeight: "calc(55vh - 4rem)" }}
           >
             {/* Left: text, vertically centered */}

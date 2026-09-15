@@ -188,6 +188,17 @@ html.with-loader .accent-underline-draw {
   margin-bottom: 2rem;
 }
 
+/* Phone landscape: too little vertical room, hide the portrait entirely */
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero-portrait-mobile,
+  .hero-portrait-enter {
+    display: none !important;
+  }
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 a:focus-visible,
 button:focus-visible,
 .row-btn:focus-visible {
