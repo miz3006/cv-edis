@@ -10,7 +10,7 @@
   --section-bg: #f6f6f4;
   --text: #111111;
   --muted: #6b6b6b;
-  --subtle: #a0a0a0;
+  --subtle: #767676;
   --divider: #ececec;
 }
 
@@ -50,7 +50,7 @@ body::before {
   color: var(--bg);
 }
 
-/* Emphasised phrase — dark with a thin underline */
+/* Emphasised phrase: dark with a thin underline */
 .accent-underline {
   color: var(--text);
   background-image: linear-gradient(currentColor, currentColor);
@@ -61,11 +61,11 @@ body::before {
   box-decoration-break: clone;
   padding-bottom: 0.08em;
 }
-/* Hero variant — medium weight, underline draws itself in */
+/* Hero variant: medium weight, underline draws itself in */
 .accent-underline-draw {
   font-weight: 500;
   background-size: 0% 0.06em;
-  animation: draw-line 800ms cubic-bezier(0.22, 1, 0.36, 1) 1900ms both;
+  animation: draw-line 800ms cubic-bezier(0.22, 1, 0.36, 1) 700ms both;
 }
 @keyframes draw-line {
   from {
@@ -76,7 +76,38 @@ body::before {
   }
 }
 
-/* Hero entrance choreography (starts as the loading screen fades) */
+/* First-visit loading screen: shown only when the inline script in layout
+   marks the session (html.with-loader). Repeat visits skip it entirely. */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  transition: opacity 300ms ease;
+}
+html.with-loader .loading-screen {
+  display: flex;
+}
+.loading-line {
+  width: 120px;
+  height: 1px;
+  background: var(--text);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: draw-loading 420ms cubic-bezier(0.22, 1, 0.36, 1) 60ms forwards;
+}
+@keyframes draw-loading {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Hero entrance choreography. Content leads: short delays by default,
+   longer only on the first visit while the loader clears. */
 @keyframes rise-in {
   from {
     opacity: 0;
@@ -91,13 +122,13 @@ body::before {
   animation: rise-in 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .hero-enter-1 {
-  animation-delay: 1100ms;
+  animation-delay: 100ms;
 }
 .hero-enter-2 {
-  animation-delay: 1220ms;
+  animation-delay: 180ms;
 }
 .hero-enter-3 {
-  animation-delay: 1360ms;
+  animation-delay: 260ms;
 }
 
 @keyframes portrait-in {
@@ -111,7 +142,7 @@ body::before {
   }
 }
 .hero-portrait-enter {
-  animation: portrait-in 900ms cubic-bezier(0.22, 1, 0.36, 1) 1200ms both;
+  animation: portrait-in 900ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
 }
 
 @keyframes nav-in {
@@ -125,23 +156,54 @@ body::before {
   }
 }
 .nav-enter {
-  animation: nav-in 550ms ease-out 1050ms both;
+  animation: nav-in 550ms ease-out 80ms both;
+}
+
+html.with-loader .hero-enter-1 {
+  animation-delay: 550ms;
+}
+html.with-loader .hero-enter-2 {
+  animation-delay: 630ms;
+}
+html.with-loader .hero-enter-3 {
+  animation-delay: 710ms;
+}
+html.with-loader .hero-portrait-enter {
+  animation-delay: 600ms;
+}
+html.with-loader .nav-enter {
+  animation-delay: 500ms;
+}
+html.with-loader .accent-underline-draw {
+  animation-delay: 1250ms;
+}
+
+/* Mobile hero portrait: same circle motif as the desktop composition */
+.hero-portrait-mobile {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: #111111;
+  overflow: hidden;
+  margin-bottom: 2rem;
 }
 
 a:focus-visible,
 button:focus-visible,
-.row-toggle:focus-visible {
+.row-btn:focus-visible {
   outline: 1.5px solid var(--text);
   outline-offset: 3px;
   border-radius: 2px;
 }
 
-/* Anchored sections shouldn't hide behind the fixed nav */
-[id] {
+/* Anchored sections shouldn't hide behind the fixed nav.
+   Element selectors on purpose: LightningCSS drops attribute selectors in prod. */
+section,
+footer {
   scroll-margin-top: 4.5rem;
 }
 
-/* Nav links — animated underline */
+/* Nav links: animated underline */
 .nav-link {
   position: relative;
   text-decoration: none;
@@ -213,19 +275,31 @@ button:focus-visible,
   opacity: 0.55;
 }
 
-.btn-primary {
-  display: inline-block;
-  padding: 0.75rem 2rem;
-  background: var(--text);
-  color: #ffffff;
-  font-size: 0.875rem;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  transition: opacity 200ms ease;
-  cursor: pointer;
+/* Expand/collapse without layout-thrashing max-height animations */
+.reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 450ms cubic-bezier(0.4, 0, 0.2, 1);
 }
-.btn-primary:hover {
-  opacity: 0.7;
+.reveal.open {
+  grid-template-rows: 1fr;
+}
+.reveal > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Row titles are real buttons for keyboard and screen readers */
+.row-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
 .experience-row {
@@ -233,20 +307,38 @@ button:focus-visible,
   cursor: default;
 }
 .experience-row:hover {
-  transform: translateX(16px);
+  transform: translateX(8px);
+}
+
+/* Scroll-in reveal (FadeIn): visible by default, hidden only via JS on
+   below-fold sections, so no-JS and print always see full content */
+.fade-hidden {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.fade-shown {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 550ms ease, transform 550ms ease;
+}
+@media print {
+  .fade-hidden {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ─── RESPONSIVE GRIDS ───────────────────────────────────────── */
 .project-row-grid {
-  grid-template-columns: 2.5rem 1fr auto;
+  grid-template-columns: 2.5rem 1fr auto auto;
 }
 @media (min-width: 768px) {
   .project-row-grid {
-    grid-template-columns: 3.5rem 1fr 1fr auto;
+    grid-template-columns: 3.5rem minmax(0, 1fr) minmax(0, 1fr) auto auto;
   }
 }
 
-/* Indent of expanded row content — matches the number column */
+/* Indent of expanded row content, matches the number column */
 .detail-grid {
   grid-template-columns: 2.5rem 1fr;
 }
@@ -274,6 +366,47 @@ button:focus-visible,
   }
 }
 
+/* Featured project block */
+.featured-grid {
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+@media (min-width: 768px) {
+  .featured-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 3rem;
+  }
+}
+
+/* Collapsed-row thumbnail: gives the list visual scent */
+.row-thumb {
+  width: 92px;
+  height: 60px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 6px;
+  border: 1px solid var(--divider);
+  display: block;
+}
+@media (max-width: 767px) {
+  .row-thumb {
+    width: 64px;
+    height: 44px;
+  }
+}
+
+/* Keep long-form text at a readable measure */
+.detail-para {
+  max-width: 62ch;
+}
+
+@media (min-width: 768px) {
+  .gallery-sticky {
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+
 .social-pill {
   display: inline-flex;
   align-items: center;
@@ -296,7 +429,52 @@ button:focus-visible,
   transform: translateY(-2px);
 }
 
+/* ─── DARK FOOTER ────────────────────────────────────────────── */
+.footer-dark {
+  background: #111111;
+  color: #f5f5f3;
+}
+.footer-dark ::selection {
+  background: #f5f5f3;
+  color: #111111;
+}
+.footer-dark .f-muted {
+  color: rgba(255, 255, 255, 0.55);
+}
+.footer-dark .f-serif {
+  color: rgba(255, 255, 255, 0.62);
+}
+.footer-dark .f-divider {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.footer-dark .email-link {
+  color: #ffffff;
+  text-decoration-color: rgba(255, 255, 255, 0.3);
+}
+.footer-dark .social-pill {
+  border-color: rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.78);
+}
+.footer-dark .social-pill:hover {
+  background: #ffffff;
+  color: #111111;
+  border-color: #ffffff;
+}
+.footer-dark .link-muted {
+  color: rgba(255, 255, 255, 0.55);
+}
+.footer-dark .link-muted:hover {
+  color: #ffffff;
+}
+.footer-dark a:focus-visible,
+.footer-dark button:focus-visible {
+  outline-color: #ffffff;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {

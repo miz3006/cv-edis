@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 
-type ProjectImage = { src: string; width: number; height: number };
+type ProjectImage = { src: string; width: number; height: number; alt?: string };
 
 type Project = {
   number: string;
@@ -28,9 +28,9 @@ const projects: Project[] = [
     stack: "React Native · Expo · Supabase",
     featured: true,
     description:
-      "My best product by far — kills the \"where do we go tonight?\" debate. Spin the wheel, let it decide.",
+      "My best product by far. It kills the \"where do we go tonight?\" debate. Spin the wheel, let it decide.",
     detail:
-      "WhereAt is my most complete product to date — an iOS app that helps you decide where to go based on your current vibe and location. It surfaces nearby bars, restaurants, coffee spots and outdoor hangouts from a curated base of 40+ places in Ljubljana, lets you filter by category, and when nobody can decide, you hit spin and let the app pick. Accept the suggestion, spin again, or save it for later — that simple decision loop is the core of the experience.\n\nBeyond the wheel, it ships everything a real product needs: full authentication (Apple, Google, email), a favorites system, detailed place pages with opening hours and live open/closed status, push notifications, and a personal profile with your stats.\n\nBuilt with React Native and Expo (Expo Router, strict TypeScript), styled with NativeWind v4. Supabase (Postgres + Auth) powers the backend, including a custom search_places RPC that takes the user’s location and returns ranked results with real-time availability. Analytics run through PostHog. Currently iOS-only.",
+      "WhereAt is my most complete product to date, an iOS app that helps you decide where to go based on your current vibe and location. It surfaces nearby bars, restaurants, coffee spots and outdoor hangouts from a curated base of 40+ places in Ljubljana, lets you filter by category, and when nobody can decide, you hit spin and let the app pick. Accept the suggestion, spin again, or save it for later. That simple decision loop is the core of the experience.\n\nBeyond the wheel, it ships everything a real product needs: full authentication (Apple, Google, email), a favorites system, detailed place pages with opening hours and live open/closed status, push notifications, and a personal profile with your stats.\n\nBuilt with React Native and Expo (Expo Router, strict TypeScript), styled with NativeWind v4. Supabase (Postgres + Auth) powers the backend, including a custom search_places RPC that takes the user’s location and returns ranked results with real-time availability. Analytics run through PostHog. Currently iOS-only.",
     tags: ["React Native", "Expo", "TypeScript", "Supabase", "NativeWind", "PostHog"],
     images: [
       { src: "/projects/whereat-1.jpg", width: 960, height: 2077 },
@@ -49,13 +49,89 @@ const projects: Project[] = [
   },
   {
     number: "02",
-    title: "Asian Massage Booking",
+    title: "Lener",
+    type: "Client Website",
+    stack: "Next.js · Design",
+    description:
+      "Slovenia's first digital kitchen provider. Tell them what you want and get a free 3D drawing before you ever visit the showroom.",
+    detail:
+      "Lener sells kitchens and custom-made furniture in Ljubljana, and they present themselves as the first digital kitchen provider in Slovenia: the whole purchase can start from home. The site is built around one promise: tell them what you want and you get a free 3D drawing of your kitchen and a price estimate before your first visit to the showroom.\n\nThe centrepiece is the inquiry flow. Instead of a contact form with an empty text box, it walks you through twelve quick questions about the room, the materials, the colours and the budget, one at a time, mostly with pictures to pick from. It takes about two minutes and feels more like a conversation than paperwork. By the time someone hits send, Lener already knows enough to prepare a real drawing and a real price, so the first phone call starts halfway instead of at zero.\n\nThe design is quiet on purpose: lots of white, photography of real homes and one gold accent. I designed and built the site with Next.js.",
+    tags: ["Next.js", "Design", "Client Work"],
+    images: [
+      {
+        src: "/projects/lener-1.webp",
+        width: 1600,
+        height: 1000,
+        alt: "Lener homepage hero: a bright modern kitchen behind the headline 'Prvi digitalni ponudnik kuhinj v Sloveniji'",
+      },
+      {
+        src: "/projects/lener-2.webp",
+        width: 1600,
+        height: 1000,
+        alt: "Inquiry flow, step 2 of 12: choosing the kitchen shape from illustrated options",
+      },
+      {
+        src: "/projects/lener-3.webp",
+        width: 1600,
+        height: 1000,
+        alt: "Inquiry flow: picking the worktop material from photo swatches of wood, stone, Dekton and chipboard",
+      },
+      {
+        src: "/projects/lener-4.webp",
+        width: 1600,
+        height: 1000,
+        alt: "Inquiry flow: choosing a colour palette (light, dark, wood or bold)",
+      },
+      {
+        src: "/projects/lener-5.webp",
+        width: 1600,
+        height: 1000,
+        alt: "Gallery section with finished kitchens photographed in customers' real homes",
+      },
+    ],
+    links: [{ label: "Visit Website", href: "https://lener.si" }],
+  },
+  {
+    number: "03",
+    title: "Trenerstvo Kovač",
+    type: "Client Website",
+    stack: "Next.js · Branding · SEO",
+    description:
+      "A personal trainer who works over WhatsApp. The site does one job: get you to send the first message.",
+    detail:
+      "Dušan trains his clients in Ljubljana and arranges everything over WhatsApp. He didn't want a booking system, so the site isn't one. It's the shortest path from thinking about training to sending a first message: honest prices with nothing hidden, the process explained in four steps, and answers to the questions beginners are too embarrassed to ask out loud. Every button opens WhatsApp with the first message already written, so nobody has to find the words.\n\nThe site is bilingual (Slovenian and English) and built to be found by local search. I also made his logo and business card. Built with Next.js.",
+    tags: ["Next.js", "Branding", "SEO", "Client Work"],
+    images: [
+      {
+        src: "/projects/kovac-1.webp",
+        width: 1600,
+        height: 1000,
+        alt: "Trenerstvo Kovač homepage: Dušan coaching a client in the gym behind the headline 'Najtežje je začeti. Narediva prvi korak skupaj.'",
+      },
+      {
+        src: "/projects/kovac-2.webp",
+        width: 1600,
+        height: 1000,
+        alt: "Pricing section 'Jasne cene, brez presenečenj' with three training plans, each with its own WhatsApp button",
+      },
+      {
+        src: "/projects/kovac-3.webp",
+        width: 780,
+        height: 1688,
+        alt: "Mobile view of the homepage, with a sticky bar offering WhatsApp and call buttons",
+      },
+    ],
+    links: [{ label: "Visit Website", href: "https://trenerstvokovac.si" }],
+  },
+  {
+    number: "04",
+    title: "Massage Booking Platform",
     type: "Web App",
     stack: "ASP.NET · C# · SQL Server",
     description:
       "Full-stack booking app for massage appointments, built as a university team project.",
     detail:
-      "A full-stack web application for booking massage appointments, built as a university team project with a classmate. The app covers the core booking flow — browsing services, selecting time slots, and managing reservations — plus a basic admin panel for staff-side management.",
+      "A full-stack web application for booking massage appointments, built as a university team project with a classmate. The app covers the core booking flow: browsing services, selecting time slots, and managing reservations, plus a basic admin panel for staff-side management.",
     tags: ["ASP.NET", "C#", "SQL Server", "University Project"],
     images: [
       { src: "/projects/massage.jpg", width: 1600, height: 993 },
@@ -64,24 +140,6 @@ const projects: Project[] = [
     ],
     links: [{ label: "View on GitHub", href: "https://github.com/miz3006/massage-booking-app" }],
   },
-  {
-    number: "03",
-    title: "VELIC Website",
-    type: "Design & Dev",
-    year: "2024",
-    stack: "Figma · WordPress",
-    description:
-      "One of my first projects — full visual design in Figma, built and deployed in WordPress.",
-    detail:
-      "One of my first projects: a website designed and developed for a client as a freelance job. Created the full visual design in Figma, then built and deployed it in WordPress — an end-to-end project covering both design and implementation.",
-    tags: ["Figma", "WordPress", "Freelance", "Web Design"],
-    images: [
-      { src: "/projects/inoles.png", width: 1440, height: 888 },
-      { src: "/projects/velic-2.png", width: 1470, height: 772 },
-      { src: "/projects/velic-3.png", width: 1474, height: 1028 },
-    ],
-    links: [{ label: "View Figma Design", href: "https://www.figma.com/design/tGkEKHOQWaQJ4FxdsZjAki/Untitled?node-id=0-1&t=n7EyhJ7RmCK7SYkg-1" }],
-  },
 ];
 
 const isMobile = (type: string) => type === "iOS App" || type === "Mobile App";
@@ -89,10 +147,27 @@ const isMobile = (type: string) => type === "iOS App" || type === "Mobile App";
 function Lightbox({ images, index, title, onClose, maxWidth = "min(88vw, 480px)" }: { images: ProjectImage[]; index: number; title: string; onClose: () => void; maxWidth?: string }) {
   const [current, setCurrent] = useState(index);
   const [mounted, setMounted] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const touchX = useRef<number | null>(null);
   const hasPrev = current > 0;
   const hasNext = current < images.length - 1;
 
   useEffect(() => { setMounted(true); }, []);
+
+  // Scroll lock while open; restore focus to the opener on close
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      opener?.focus();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (mounted) rootRef.current?.focus();
+  }, [mounted]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -104,9 +179,45 @@ function Lightbox({ images, index, title, onClose, maxWidth = "min(88vw, 480px)"
     return () => document.removeEventListener("keydown", onKey);
   }, [hasPrev, hasNext, onClose]);
 
+  const trapTab = (e: React.KeyboardEvent) => {
+    if (e.key !== "Tab") return;
+    const root = rootRef.current;
+    if (!root) return;
+    const focusables = Array.from(root.querySelectorAll<HTMLElement>("button"));
+    if (focusables.length === 0) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    const active = document.activeElement;
+    if (e.shiftKey && (active === first || active === root)) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && active === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+
+  const onTouchStart = (e: React.TouchEvent) => {
+    touchX.current = e.touches[0].clientX;
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (touchX.current === null) return;
+    const delta = e.changedTouches[0].clientX - touchX.current;
+    touchX.current = null;
+    if (delta > 48 && hasPrev) setCurrent((c) => c - 1);
+    if (delta < -48 && hasNext) setCurrent((c) => c + 1);
+  };
+
   const content = (
     <div
+      ref={rootRef}
       onClick={onClose}
+      onKeyDown={trapTab}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${title} screenshots`}
       tabIndex={-1}
       style={{
         position: "fixed",
@@ -118,6 +229,7 @@ function Lightbox({ images, index, title, onClose, maxWidth = "min(88vw, 480px)"
         zIndex: 50,
         padding: "24px",
         cursor: "zoom-out",
+        outline: "none",
       }}
     >
       {/* Prev */}
@@ -127,14 +239,14 @@ function Lightbox({ images, index, title, onClose, maxWidth = "min(88vw, 480px)"
           aria-label="Previous"
           style={{
             position: "fixed",
-            left: "20px",
+            left: "16px",
             top: "50%",
             transform: "translateY(-50%)",
             background: "rgba(255,255,255,0.08)",
             border: "none",
             color: "#fff",
             cursor: "pointer",
-            padding: "10px 14px",
+            padding: "14px 16px",
             borderRadius: "2px",
             fontSize: "18px",
             lineHeight: 1,
@@ -146,7 +258,7 @@ function Lightbox({ images, index, title, onClose, maxWidth = "min(88vw, 480px)"
 
       <img
         src={images[current].src}
-        alt={`${title} screenshot ${current + 1}`}
+        alt={images[current].alt ?? `${title} screenshot ${current + 1}`}
         onClick={(e) => e.stopPropagation()}
         style={{
           maxWidth,
@@ -166,14 +278,14 @@ function Lightbox({ images, index, title, onClose, maxWidth = "min(88vw, 480px)"
           aria-label="Next"
           style={{
             position: "fixed",
-            right: "20px",
+            right: "16px",
             top: "50%",
             transform: "translateY(-50%)",
             background: "rgba(255,255,255,0.08)",
             border: "none",
             color: "#fff",
             cursor: "pointer",
-            padding: "10px 14px",
+            padding: "14px 16px",
             borderRadius: "2px",
             fontSize: "18px",
             lineHeight: 1,
@@ -191,7 +303,7 @@ function Lightbox({ images, index, title, onClose, maxWidth = "min(88vw, 480px)"
             bottom: "24px",
             left: "50%",
             transform: "translateX(-50%)",
-            color: "rgba(255,255,255,0.45)",
+            color: "rgba(255,255,255,0.7)",
             fontSize: "12px",
             fontVariantNumeric: "tabular-nums",
           }}
@@ -213,7 +325,7 @@ function Lightbox({ images, index, title, onClose, maxWidth = "min(88vw, 480px)"
           color: "#fff",
           cursor: "pointer",
           padding: "8px",
-          opacity: 0.55,
+          opacity: 0.7,
           lineHeight: 1,
           fontSize: "24px",
         }}
@@ -286,7 +398,7 @@ function MobileGallery({ images, title }: { images: ProjectImage[]; title: strin
           >
             <Image
               src={img.src}
-              alt={`${title} screenshot ${i + 1}`}
+              alt={img.alt ?? `${title} screenshot ${i + 1}`}
               width={img.width}
               height={img.height}
               sizes="140px"
@@ -309,8 +421,8 @@ function MobileGallery({ images, title }: { images: ProjectImage[]; title: strin
         <div
           style={{
             display: "flex",
-            gap: "6px",
-            marginTop: "14px",
+            gap: "4px",
+            marginTop: "12px",
             alignItems: "center",
           }}
         >
@@ -320,16 +432,29 @@ function MobileGallery({ images, title }: { images: ProjectImage[]; title: strin
               onClick={() => scrollTo(i)}
               aria-label={`Screenshot ${i + 1}`}
               style={{
-                width: active === i ? "18px" : "6px",
-                height: "6px",
-                borderRadius: "3px",
-                background: active === i ? "var(--text)" : "var(--divider)",
+                width: "18px",
+                height: "14px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                background: "none",
                 border: "none",
                 padding: 0,
                 cursor: "pointer",
-                transition: "width 200ms ease, background 200ms ease",
               }}
-            />
+            >
+              <span
+                aria-hidden
+                style={{
+                  width: "18px",
+                  height: "6px",
+                  borderRadius: "3px",
+                  background: active === i ? "var(--text)" : "var(--divider)",
+                  transform: active === i ? "scaleX(1)" : "scaleX(0.34)",
+                  transition: "transform 200ms ease, background 200ms ease",
+                }}
+              />
+            </button>
           ))}
         </div>
       )}
@@ -350,10 +475,11 @@ function WebGallery({ images, title }: { images: ProjectImage[]; title: string }
         {images.map((img, i) => (
           <button
             key={img.src}
-            onClick={() => setLightbox(i)}
+            onClick={(e) => { e.stopPropagation(); setLightbox(i); }}
             style={{
               display: "block",
-              width: "100%",
+              width: img.height > img.width ? "min(100%, 260px)" : "100%",
+              margin: img.height > img.width ? "0 auto" : undefined,
               padding: 0,
               border: "1px solid var(--divider)",
               background: "none",
@@ -367,7 +493,7 @@ function WebGallery({ images, title }: { images: ProjectImage[]; title: string }
           >
             <Image
               src={img.src}
-              alt={`${title} screenshot ${i + 1}`}
+              alt={img.alt ?? `${title} screenshot ${i + 1}`}
               width={img.width}
               height={img.height}
               sizes="(min-width: 768px) 40vw, 90vw"
@@ -408,8 +534,245 @@ function WebGallery({ images, title }: { images: ProjectImage[]; title: string }
   );
 }
 
+function ProjectLinks({ project }: { project: Project }) {
+  if (project.links.length === 0) return null;
+  return (
+    <div className="flex flex-wrap items-center" style={{ gap: "1.25rem" }}>
+      {project.links.map((link) =>
+        link.appStoreBadge ? (
+          <a
+            key={link.href}
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={link.label}
+            onClick={(e) => e.stopPropagation()}
+            style={{ display: "inline-block", lineHeight: 0 }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/app-store-badge.svg"
+              alt={link.label}
+              width={120}
+              height={40}
+              style={{ display: "block", height: "40px", width: "auto" }}
+            />
+          </a>
+        ) : (
+          <a
+            key={link.href}
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-muted text-xs"
+            onClick={(e) => e.stopPropagation()}
+            style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}
+          >
+            {link.label}
+            <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M2 10L10 2M5 2h5v5" />
+            </svg>
+          </a>
+        )
+      )}
+    </div>
+  );
+}
+
+/* Flagship gets the canvas: visible by default, no accordion */
+function FeaturedProject({ project }: { project: Project }) {
+  const [more, setMore] = useState(false);
+  const [lightbox, setLightbox] = useState<number | null>(null);
+
+  return (
+    <div style={{ borderBottom: "1px solid var(--divider)", padding: "3rem 0 3.5rem" }}>
+      <div className="grid featured-grid" style={{ alignItems: "start" }}>
+        {/* Left: text */}
+        <div>
+          <div className="flex items-baseline flex-wrap gap-3 mb-1">
+            <span
+              className="font-sans"
+              style={{
+                color: "var(--subtle)",
+                fontSize: "1.25rem",
+                fontWeight: 300,
+                fontVariantNumeric: "tabular-nums",
+              }}
+            >
+              {project.number}
+            </span>
+            <h3
+              className="font-sans"
+              style={{
+                fontSize: "clamp(1.9rem, 3.2vw, 2.6rem)",
+                fontWeight: 300,
+                letterSpacing: "-0.03em",
+                lineHeight: 1.1,
+                color: "var(--text)",
+                margin: 0,
+              }}
+            >
+              {project.title}
+            </h3>
+            <span
+              className="text-[11px] tracking-widest uppercase"
+              style={{
+                color: "var(--text)",
+                border: "1px solid var(--text)",
+                padding: "2px 10px",
+                borderRadius: "999px",
+                whiteSpace: "nowrap",
+                alignSelf: "center",
+              }}
+            >
+              Flagship
+            </span>
+          </div>
+
+          <p
+            className="text-xs font-mono mb-5"
+            style={{
+              color: "var(--subtle)",
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+            }}
+          >
+            {project.type} · {project.stack}
+          </p>
+
+          <p
+            className="text-base leading-relaxed mb-6"
+            style={{ color: "var(--text)", maxWidth: "46ch" }}
+          >
+            {project.description}
+          </p>
+
+          <div className="flex flex-wrap gap-2 mb-6">
+            {project.tags.map((tag) => (
+              <span
+                key={tag}
+                className="text-xs"
+                style={{
+                  color: "var(--muted)",
+                  border: "1px solid var(--divider)",
+                  padding: "4px 12px",
+                  borderRadius: "999px",
+                }}
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <ProjectLinks project={project} />
+
+          <button
+            type="button"
+            className="row-btn text-xs tracking-widest uppercase"
+            aria-expanded={more}
+            aria-controls="featured-detail"
+            onClick={() => setMore(!more)}
+            style={{
+              color: "var(--muted)",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "8px",
+              marginTop: "1.75rem",
+            }}
+          >
+            <span
+              aria-hidden
+              style={{
+                transform: more ? "rotate(45deg)" : "none",
+                transition: "transform 200ms ease",
+                display: "inline-block",
+                fontSize: "0.95rem",
+              }}
+            >
+              +
+            </span>
+            {more ? "Show less" : "More about WhereAt"}
+          </button>
+
+          <div id="featured-detail" className={`reveal${more ? " open" : ""}`}>
+            <div>
+              <div style={{ paddingTop: "1.25rem" }}>
+                {project.detail.split("\n\n").map((para, i, arr) => (
+                  <p
+                    key={i}
+                    className="text-sm leading-relaxed detail-para"
+                    style={{ color: "var(--text)", marginBottom: i < arr.length - 1 ? "0.875rem" : 0 }}
+                  >
+                    {para}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right: screenshot strip, visible by default */}
+        <div
+          className="hide-scrollbar"
+          style={{
+            display: "flex",
+            gap: "10px",
+            overflowX: "auto",
+            paddingBottom: "4px",
+          }}
+        >
+          {project.images.map((img, i) => (
+            <button
+              key={img.src}
+              onClick={() => setLightbox(i)}
+              aria-label={`View ${project.title} screenshot ${i + 1}`}
+              style={{
+                display: "block",
+                padding: 0,
+                background: "none",
+                border: "none",
+                cursor: "zoom-in",
+                flexShrink: 0,
+                borderRadius: "16px",
+                overflow: "hidden",
+              }}
+            >
+              <Image
+                src={img.src}
+                alt={img.alt ?? `${project.title} screenshot ${i + 1}`}
+                width={img.width}
+                height={img.height}
+                sizes="130px"
+                priority={i < 2}
+                style={{
+                  width: "clamp(104px, 10.5vw, 124px)",
+                  height: "auto",
+                  display: "block",
+                  borderRadius: "16px",
+                  border: "1px solid var(--divider)",
+                }}
+              />
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {lightbox !== null && (
+        <Lightbox
+          images={project.images}
+          index={lightbox}
+          title={project.title}
+          onClose={() => setLightbox(null)}
+        />
+      )}
+    </div>
+  );
+}
+
 export default function ProjectsList() {
   const [open, setOpen] = useState<string | null>(null);
+  const featured = projects.find((p) => p.featured);
+  const rest = projects.filter((p) => !p.featured);
 
   return (
     <>
@@ -418,9 +781,12 @@ export default function ProjectsList() {
         .gallery-thumb:hover .gallery-overlay { opacity: 1 !important; }
       `}</style>
 
+      {featured && <FeaturedProject project={featured} />}
+
       <div>
-        {projects.map((project) => {
+        {rest.map((project) => {
           const isOpen = open === project.number;
+          const toggle = () => setOpen(isOpen ? null : project.number);
           return (
             <div
               key={project.number}
@@ -428,18 +794,9 @@ export default function ProjectsList() {
             >
               {/* Row */}
               <div
-                className="experience-row project-row-grid row-toggle grid py-7 cursor-pointer"
+                className="experience-row project-row-grid grid py-7 cursor-pointer"
                 style={{ gap: "1.5rem", alignItems: "start" }}
-                onClick={() => setOpen(isOpen ? null : project.number)}
-                role="button"
-                tabIndex={0}
-                aria-expanded={isOpen}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setOpen(isOpen ? null : project.number);
-                  }
-                }}
+                onClick={toggle}
               >
                 <span
                   className="font-sans"
@@ -455,35 +812,35 @@ export default function ProjectsList() {
                 </span>
 
                 <div>
-                  <div className="flex items-center gap-3 mb-1">
-                    <h3
-                      className="font-sans text-lg leading-tight"
+                  <h3 className="text-lg leading-tight" style={{ margin: 0, fontWeight: 400 }}>
+                    <button
+                      type="button"
+                      className="row-btn font-sans text-lg leading-tight"
+                      id={`project-btn-${project.number}`}
+                      aria-expanded={isOpen}
+                      aria-controls={`project-panel-${project.number}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggle();
+                      }}
                       style={{ color: "var(--text)", fontWeight: 400 }}
                     >
                       {project.title}
-                    </h3>
-                    {project.featured && (
-                      <span
-                        className="text-[10px] tracking-widest uppercase"
-                        style={{
-                          color: "var(--text)",
-                          border: "1px solid var(--text)",
-                          padding: "2px 10px",
-                          borderRadius: "999px",
-                          whiteSpace: "nowrap",
-                        }}
-                      >
-                        Flagship
-                      </span>
-                    )}
-                  </div>
+                    </button>
+                  </h3>
                   <span
-                    className="text-xs tracking-wide"
+                    className="text-xs tracking-wide block mt-1"
                     style={{ color: "var(--muted)" }}
                   >
                     {project.type}
                     {project.year ? ` · ${project.year}` : ""}
                   </span>
+                  <p
+                    className="md:hidden text-sm leading-relaxed mt-2"
+                    style={{ color: "var(--muted)" }}
+                  >
+                    {project.description}
+                  </p>
                 </div>
 
                 <p
@@ -493,8 +850,19 @@ export default function ProjectsList() {
                   {project.description}
                 </p>
 
+                <Image
+                  src={project.images[0].src}
+                  alt=""
+                  width={project.images[0].width}
+                  height={project.images[0].height}
+                  sizes="92px"
+                  className="row-thumb"
+                  aria-hidden
+                />
+
                 <span
                   className="text-sm pt-1"
+                  aria-hidden
                   style={{
                     color: "var(--muted)",
                     transition: "transform 200ms ease",
@@ -509,117 +877,84 @@ export default function ProjectsList() {
 
               {/* Expanded detail */}
               <div
-                style={{
-                  overflow: "hidden",
-                  maxHeight: isOpen ? "1600px" : "0",
-                  transition: "max-height 450ms cubic-bezier(0.4,0,0.2,1)",
-                }}
+                id={`project-panel-${project.number}`}
+                role="region"
+                aria-labelledby={`project-btn-${project.number}`}
+                className={`reveal${isOpen ? " open" : ""}`}
               >
-                <div
-                  className="grid detail-grid"
-                  style={{
-                    gap: "1.5rem",
-                    paddingBottom: "3rem",
-                  }}
-                >
-                  <div />
+                <div>
                   <div
-                    className="project-detail-cols grid"
-                    style={{ gap: "2.5rem", alignItems: "start" }}
+                    className="grid detail-grid"
+                    style={{
+                      gap: "1.5rem",
+                      paddingBottom: "3rem",
+                    }}
                   >
-                    {/* Left: text */}
-                    <div>
-                      {/* Stack label */}
-                      <p
-                        className="text-xs font-mono mb-5"
-                        style={{
-                          color: "var(--subtle)",
-                          letterSpacing: "0.06em",
-                          textTransform: "uppercase",
-                        }}
-                      >
-                        {project.stack}
-                      </p>
+                    <div />
+                    <div
+                      className="project-detail-cols grid"
+                      style={{ gap: "2.5rem", alignItems: "start" }}
+                    >
+                      {/* Left: text */}
+                      <div>
+                        {/* Stack label */}
+                        <p
+                          className="text-xs font-mono mb-5"
+                          style={{
+                            color: "var(--subtle)",
+                            letterSpacing: "0.06em",
+                            textTransform: "uppercase",
+                          }}
+                        >
+                          {project.stack}
+                        </p>
 
-                      {/* Detail paragraphs */}
-                      <div className="mb-6" style={{ color: "var(--text)" }}>
-                        {project.detail.split("\n\n").map((para, i, arr) => (
-                          <p
-                            key={i}
-                            className="text-sm leading-relaxed"
-                            style={{ marginBottom: i < arr.length - 1 ? "0.875rem" : 0 }}
-                          >
-                            {para}
-                          </p>
-                        ))}
-                      </div>
-
-                      {/* Tags */}
-                      <div className="flex flex-wrap gap-2 mb-5">
-                        {project.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="text-xs"
-                            style={{
-                              color: "var(--muted)",
-                              border: "1px solid var(--divider)",
-                              padding: "4px 12px",
-                              borderRadius: "999px",
-                            }}
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-
-                      {/* Links */}
-                      {project.links.length > 0 && (
-                        <div className="flex flex-wrap items-center" style={{ gap: "1.25rem" }}>
-                          {project.links.map((link) =>
-                            link.appStoreBadge ? (
-                              <a
-                                key={link.href}
-                                href={link.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={link.label}
-                                style={{ display: "inline-block", lineHeight: 0 }}
-                              >
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
-                                  src="/app-store-badge.svg"
-                                  alt={link.label}
-                                  width={120}
-                                  height={40}
-                                  style={{ display: "block", height: "40px", width: "auto" }}
-                                />
-                              </a>
-                            ) : (
-                              <a
-                                key={link.href}
-                                href={link.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="link-muted text-xs"
-                                style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}
-                              >
-                                {link.label}
-                                <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                                  <path d="M2 10L10 2M5 2h5v5" />
-                                </svg>
-                              </a>
-                            )
-                          )}
+                        {/* Detail paragraphs */}
+                        <div className="mb-6" style={{ color: "var(--text)" }}>
+                          {project.detail.split("\n\n").map((para, i, arr) => (
+                            <p
+                              key={i}
+                              className="text-sm leading-relaxed detail-para"
+                              style={{ marginBottom: i < arr.length - 1 ? "0.875rem" : 0 }}
+                            >
+                              {para}
+                            </p>
+                          ))}
                         </div>
+
+                        {/* Tags */}
+                        <div className="flex flex-wrap gap-2 mb-5">
+                          {project.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="text-xs"
+                              style={{
+                                color: "var(--muted)",
+                                border: "1px solid var(--divider)",
+                                padding: "4px 12px",
+                                borderRadius: "999px",
+                              }}
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+
+                        {/* Links */}
+                        <ProjectLinks project={project} />
+                      </div>
+
+                      {/* Right: gallery */}
+                      {project.images.length > 0 && (
+                        isMobile(project.type)
+                          ? <MobileGallery images={project.images} title={project.title} />
+                          : (
+                            <div className="gallery-sticky">
+                              <WebGallery images={project.images} title={project.title} />
+                            </div>
+                          )
                       )}
                     </div>
-
-                    {/* Right: gallery */}
-                    {project.images.length > 0 && (
-                      isMobile(project.type)
-                        ? <MobileGallery images={project.images} title={project.title} />
-                        : <WebGallery images={project.images} title={project.title} />
-                    )}
                   </div>
                 </div>
               </div>

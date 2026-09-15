@@ -22,13 +22,13 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://edismizic.com"),
-  title: "Edis Mizić — Developer",
+  title: "Edis Mizić · Developer",
   description:
     "CS student from Ljubljana building web and mobile apps. Creator of WhereAt. React Native, Next.js, Supabase, TypeScript.",
   keywords: ["Edis Mizić", "developer", "portfolio", "React Native", "Next.js", "Ljubljana"],
   authors: [{ name: "Edis Mizić" }],
   openGraph: {
-    title: "Edis Mizić — Developer",
+    title: "Edis Mizić · Developer",
     description:
       "CS student from Ljubljana building web and mobile apps. Creator of WhereAt. React Native, Next.js, Supabase, TypeScript.",
     url: "https://edismizic.com",
@@ -40,13 +40,13 @@ export const metadata: Metadata = {
         url: "/og.jpg",
         width: 1200,
         height: 630,
-        alt: "Edis Mizić — building web & mobile apps",
+        alt: "Edis Mizić, building web & mobile apps",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Edis Mizić — Developer",
+    title: "Edis Mizić · Developer",
     description:
       "CS student from Ljubljana building web and mobile apps. Creator of WhereAt. React Native, Next.js, Supabase, TypeScript.",
     images: ["/og.jpg"],
@@ -77,15 +77,21 @@ const personJsonLd = {
   knowsAbout: ["React Native", "Next.js", "TypeScript", "Supabase", "Python", "SQL"],
 };
 
+// Runs before first paint: mark the first visit of a session so CSS can show
+// the loading screen and stretch the hero delays only when it actually plays.
+const loaderGate = `try{if(!sessionStorage.getItem("em-seen")&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("with-loader");sessionStorage.setItem("em-seen","1")}}catch(e){}`;
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${newsreader.variable} ${inter.variable}`}
     >
       <body className="min-h-screen antialiased">
+        <script dangerouslySetInnerHTML={{ __html: loaderGate }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

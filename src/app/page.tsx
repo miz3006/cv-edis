@@ -3,6 +3,7 @@ import Nav from "./components/Nav";
 import ProjectsList from "./components/ProjectsList";
 import ExperienceList from "./components/ExperienceList";
 import FadeIn from "./components/FadeIn";
+import BackToTop from "./components/BackToTop";
 
 export default function Home() {
   return (
@@ -27,11 +28,30 @@ export default function Home() {
             className="grid grid-cols-1 md:grid-cols-2"
             style={{ flex: 1, minHeight: "calc(55vh - 4rem)" }}
           >
-            {/* Left: text — vertically centered */}
+            {/* Left: text, vertically centered */}
             <div
               className="flex flex-col justify-center"
               style={{ paddingTop: "4rem", paddingBottom: "1.5rem", paddingLeft: "clamp(2rem, 8vw, 7rem)", paddingRight: "2rem", maxWidth: "700px" }}
             >
+              {/* Portrait, mobile only: same circle motif as desktop */}
+              <div className="md:hidden hero-portrait-mobile hero-enter hero-enter-1">
+                <Image
+                  src="/edis-cut.png"
+                  alt="Edis Mizić"
+                  width={400}
+                  height={445}
+                  sizes="112px"
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    objectPosition: "50% 12%",
+                    transform: "scale(1.8)",
+                    transformOrigin: "48% 28%",
+                  }}
+                />
+              </div>
+
               {/* Overline */}
               <p
                 className="text-xs tracking-widest uppercase mb-8 flex flex-wrap items-center gap-3 hero-enter hero-enter-1"
@@ -100,10 +120,10 @@ export default function Home() {
               />
               {/* Portrait */}
               <Image
-                src="/edis.png"
+                src="/edis-cut.png"
                 alt="Edis Mizić"
                 width={1200}
-                height={1200}
+                height={1334}
                 priority
                 sizes="(min-width: 768px) 45vw, 0px"
                 style={{
@@ -139,13 +159,13 @@ export default function Home() {
                   fontSize: "clamp(1.6rem, 2.6vw, 2.25rem)",
                   fontWeight: 300,
                   letterSpacing: "-0.02em",
-                  color: "var(--muted)",
+                  color: "var(--text)",
                 }}
               >
                 Selected <span className="accent-underline">Projects</span>
               </h2>
               <span className="text-xs tracking-widest uppercase" style={{ color: "var(--muted)" }}>
-                03 projects
+                04 projects
               </span>
             </div>
 
@@ -173,7 +193,7 @@ export default function Home() {
                   fontSize: "clamp(1.6rem, 2.6vw, 2.25rem)",
                   fontWeight: 300,
                   letterSpacing: "-0.02em",
-                  color: "var(--muted)",
+                  color: "var(--text)",
                 }}
               >
                 Work <span className="accent-underline">Experience</span>
@@ -215,11 +235,14 @@ export default function Home() {
                   fontSize: "clamp(1.6rem, 2.6vw, 2.25rem)",
                   fontWeight: 300,
                   letterSpacing: "-0.02em",
-                  color: "var(--muted)",
+                  color: "var(--text)",
                 }}
               >
                 <span className="accent-underline">Education</span>
               </h2>
+              <span className="text-xs tracking-widest uppercase" style={{ color: "var(--muted)" }}>
+                02 schools
+              </span>
             </div>
 
             <div
@@ -233,12 +256,12 @@ export default function Home() {
                 >
                   BSc, Computer and Information Science
                 </span>
-                <span className="text-sm" style={{ color: "var(--muted)" }}>
-                  University of Ljubljana — Faculty of Computer and Information Science
+                <span className="text-sm" style={{ color: "var(--muted)", maxWidth: "65ch", display: "block" }}>
+                  University of Ljubljana, Faculty of Computer and Information Science
                 </span>
               </div>
               <span className="text-sm tabular-nums" style={{ color: "var(--muted)" }}>
-                2024 — Present
+                2024 to Present
               </span>
             </div>
 
@@ -253,12 +276,12 @@ export default function Home() {
                 >
                   Computer Technician
                 </span>
-                <span className="text-sm" style={{ color: "var(--muted)" }}>
-                  Vegova Ljubljana — Secondary School of Electrical Engineering and Computer Science
+                <span className="text-sm" style={{ color: "var(--muted)", maxWidth: "65ch", display: "block" }}>
+                  Vegova Ljubljana, Secondary School of Electrical Engineering and Computer Science
                 </span>
               </div>
               <span className="text-sm tabular-nums" style={{ color: "var(--muted)" }}>
-                2020 — 2024
+                2020 to 2024
               </span>
             </div>
 
@@ -289,7 +312,7 @@ export default function Home() {
                   fontSize: "clamp(1.6rem, 2.6vw, 2.25rem)",
                   fontWeight: 300,
                   letterSpacing: "-0.02em",
-                  color: "var(--muted)",
+                  color: "var(--text)",
                 }}
               >
                 <span className="accent-underline">About</span>
@@ -301,7 +324,7 @@ export default function Home() {
                 className="text-base leading-relaxed"
                 style={{ color: "var(--text)", maxWidth: "48ch" }}
               >
-                When I’m not building stuff, I’m probably training — gym, running, maybe some martial arts here and there. Mostly so I can eat more without guilt.
+                When I’m not building stuff, I’m probably training: gym, running, maybe some martial arts here and there. Mostly so I can eat more without guilt.
                 <br /><br />
                 I travel whenever I can. New places, new food, new people. There&apos;s always something worth seeing.
                 <br /><br />
@@ -337,10 +360,10 @@ export default function Home() {
       </main>
 
       {/* ─── CONTACT / FOOTER ───────────────────────────────────────── */}
-      <footer id="contact" className="px-6" style={{ background: "var(--section-bg)" }}>
+      <footer id="contact" className="footer-dark px-6">
         <div className="max-w-6xl mx-auto pt-24 pb-8">
           <FadeIn>
-            <p className="text-xs tracking-widest uppercase mb-8" style={{ color: "var(--muted)" }}>
+            <p className="text-xs tracking-widest uppercase mb-8 f-muted">
               Contact
             </p>
 
@@ -349,13 +372,12 @@ export default function Home() {
               style={{
                 fontSize: "clamp(2rem, 4.5vw, 3.5rem)",
                 lineHeight: 1.12,
-                color: "var(--text)",
                 fontWeight: 300,
               }}
             >
               Have a project or a role in mind?
               <br />
-              <span className="font-serif italic" style={{ color: "var(--muted)" }}>
+              <span className="font-serif italic f-serif">
                 Let’s talk.
               </span>
             </h2>
@@ -368,8 +390,11 @@ export default function Home() {
               edismizic12@gmail.com
             </a>
 
-            <p className="text-sm mt-6" style={{ color: "var(--muted)" }}>
-              +386 70 431 624 &nbsp;·&nbsp; Ljubljana, Slovenia
+            <p className="text-sm mt-6 f-muted">
+              <a href="tel:+38670431624" className="link-muted" style={{ textDecoration: "none" }}>
+                +386 70 431 624
+              </a>
+              &nbsp;·&nbsp; Ljubljana, Slovenia
             </p>
 
             {/* Socials */}
@@ -411,28 +436,11 @@ export default function Home() {
           </FadeIn>
 
           {/* Bottom bar */}
-          <div
-            className="flex items-center justify-between mt-24 pt-6"
-            style={{ borderTop: "1px solid var(--divider)" }}
-          >
-            <span className="text-sm" style={{ color: "var(--muted)" }}>
+          <div className="flex items-center justify-between mt-24 pt-6 f-divider">
+            <span className="text-sm f-muted">
               © 2026 Edis Mizić
             </span>
-            <a
-              href="#"
-              className="link-muted text-sm"
-              style={{
-                textDecoration: "none",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "6px",
-              }}
-            >
-              Back to top
-              <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="M6 10V2M2.5 5.5L6 2l3.5 3.5" />
-              </svg>
-            </a>
+            <BackToTop />
           </div>
         </div>
       </footer>

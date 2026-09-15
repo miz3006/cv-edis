@@ -64,12 +64,13 @@ export default function Nav() {
           ))}
         </div>
 
-        {/* Hamburger — mobile only */}
+        {/* Hamburger, mobile only */}
         <button
           className="sm:hidden flex flex-col justify-center items-center w-10 h-10 cursor-pointer gap-[6px]"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
           aria-expanded={open}
+          aria-controls="mobile-menu"
         >
           <span
             style={{
@@ -106,30 +107,31 @@ export default function Nav() {
 
       {/* Mobile dropdown */}
       <div
-        className="sm:hidden overflow-hidden"
+        id="mobile-menu"
+        className={`sm:hidden reveal${open ? " open" : ""}`}
         style={{
-          maxHeight: open ? "200px" : "0",
-          transition: "max-height 300ms ease",
           background: "var(--bg)",
           borderTop: open ? "1px solid var(--divider)" : "none",
         }}
       >
-        <div className="flex flex-col px-6 py-5 gap-5">
-          {links.map(({ href, label }) => (
-            <a
-              key={href}
-              href={href}
-              className="text-sm"
-              style={{
-                color: active === href.slice(1) ? "var(--text)" : "var(--muted)",
-                transition: "color 200ms ease",
-                textDecoration: "none",
-              }}
-              onClick={() => setOpen(false)}
-            >
-              {label}
-            </a>
-          ))}
+        <div>
+          <div className="flex flex-col px-6 py-5 gap-5">
+            {links.map(({ href, label }) => (
+              <a
+                key={href}
+                href={href}
+                className="text-sm"
+                style={{
+                  color: active === href.slice(1) ? "var(--text)" : "var(--muted)",
+                  transition: "color 200ms ease",
+                  textDecoration: "none",
+                }}
+                onClick={() => setOpen(false)}
+              >
+                {label}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </nav>
