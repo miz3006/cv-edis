@@ -25,33 +25,11 @@ export default function Home() {
           }}
         >
           <div
-            className="hero-grid grid grid-cols-1 md:grid-cols-2"
-            style={{ flex: 1, minHeight: "calc(55vh - 4rem)" }}
+            className="hero-layout max-w-6xl mx-auto px-6 w-full grid"
+            style={{ flex: 1, paddingTop: "4rem", paddingBottom: "4.5rem" }}
           >
-            {/* Left: text, vertically centered */}
-            <div
-              className="flex flex-col justify-center"
-              style={{ paddingTop: "4rem", paddingBottom: "1.5rem", paddingLeft: "clamp(2rem, 8vw, 7rem)", paddingRight: "2rem", maxWidth: "700px" }}
-            >
-              {/* Portrait, mobile only: same circle motif as desktop */}
-              <div className="md:hidden hero-portrait-mobile hero-enter hero-enter-1">
-                <Image
-                  src="/edis-cut.png"
-                  alt="Edis Mizić"
-                  width={400}
-                  height={445}
-                  sizes="112px"
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "cover",
-                    objectPosition: "50% 12%",
-                    transform: "scale(1.8)",
-                    transformOrigin: "48% 28%",
-                  }}
-                />
-              </div>
-
+            {/* Left: who I am */}
+            <div className="flex flex-col justify-center">
               {/* Overline */}
               <p
                 className="text-xs tracking-widest uppercase mb-8 flex flex-wrap items-center gap-3 hero-enter hero-enter-1"
@@ -59,7 +37,7 @@ export default function Home() {
               >
                 <span className="inline-flex items-center gap-2" style={{ whiteSpace: "nowrap" }}>
                   <span className="status-dot" aria-hidden />
-                  Open to opportunities
+                  Open to internships
                 </span>
                 <span style={{ color: "var(--subtle)" }}>·</span>
                 Ljubljana
@@ -69,8 +47,8 @@ export default function Home() {
               <h1
                 className="font-sans mb-8 hero-enter hero-enter-2"
                 style={{
-                  fontSize: "clamp(2.75rem, 4.8vw, 4.2rem)",
-                  lineHeight: "1.06",
+                  fontSize: "clamp(2.75rem, 5vw, 4.5rem)",
+                  lineHeight: "1.05",
                   letterSpacing: "-0.04em",
                   color: "var(--text)",
                   fontWeight: 300,
@@ -89,53 +67,62 @@ export default function Home() {
 
               {/* Bio */}
               <p
-                className="text-base leading-relaxed hero-enter hero-enter-3"
-                style={{ color: "var(--muted)", maxWidth: "38ch" }}
+                className="text-base md:text-lg leading-relaxed hero-enter hero-enter-3"
+                style={{ color: "var(--muted)", maxWidth: "44ch" }}
               >
-                22-year-old CS student in Ljubljana, building web and mobile apps with a focus on{" "}
+                Third-year computer science student at the University of Ljubljana, looking for an internship. I build apps with a focus on{" "}
                 <span className="font-serif italic" style={{ fontSize: "1.06em" }}>
                   clean design
-                </span>{" "}
-                and shipping things that work.
+                </span>
+                . Beyond apps, I also code in Java, Python, C and SQL, both at university and at work.
               </p>
+
+              {/* Languages */}
+              <ul className="hero-langs hero-enter hero-enter-4" aria-label="Languages and tools">
+                {["TypeScript", "React Native", "Next.js", "Java", "Python", "C / C++", "C#", "SQL"].map((lang) => (
+                  <li key={lang}>{lang}</li>
+                ))}
+              </ul>
             </div>
 
-            {/* Right: portrait fills full height */}
-            <div
-              className="hidden md:flex items-end justify-center hero-portrait-enter"
-              style={{ position: "relative", overflow: "hidden" }}
-            >
-              {/* Circle backdrop */}
-              <div
-                style={{
-                  position: "absolute",
-                  bottom: "-5%",
-                  left: "50%",
-                  transform: "translateX(-50%)",
-                  width: "80%",
-                  aspectRatio: "1",
-                  borderRadius: "50%",
-                  background: "#111111",
-                }}
-              />
-              {/* Portrait */}
-              <Image
-                src="/edis-cut.png"
-                alt="Edis Mizić"
-                width={1200}
-                height={1334}
-                priority
-                sizes="(min-width: 768px) 45vw, 0px"
-                style={{
-                  position: "relative",
-                  zIndex: 1,
-                  width: "90%",
-                  height: "auto",
-                  display: "block",
-                  objectFit: "contain",
-                }}
-              />
-            </div>
+            {/* Right: Recore spotlight */}
+            <a href="#project-recore" className="spotlight hero-enter hero-enter-4" aria-label="Recore, one of my best projects so far. See the project">
+              <div className="spotlight-phones" aria-hidden>
+                {[
+                  { src: "/projects/recore-uk-2.jpg", cls: "phone-left" },
+                  { src: "/projects/recore-uk-3.jpg", cls: "phone-right" },
+                  { src: "/projects/recore-uk-1.jpg", cls: "phone-center" },
+                ].map((p) => (
+                  <Image
+                    key={p.src}
+                    src={p.src}
+                    alt=""
+                    width={960}
+                    height={2081}
+                    sizes="(min-width: 768px) 190px, 130px"
+                    priority={p.cls === "phone-center"}
+                    className={`spotlight-phone ${p.cls}`}
+                  />
+                ))}
+              </div>
+              <div className="spotlight-caption">
+                <p className="text-xs tracking-widest uppercase" style={{ color: "var(--muted)" }}>
+                  Featured · Coming soon to iOS
+                </p>
+                <p className="font-sans" style={{ fontSize: "1.5rem", fontWeight: 300, letterSpacing: "-0.02em", color: "var(--text)", margin: "0.4rem 0 0.35rem" }}>
+                  Recore
+                </p>
+                <p className="text-sm leading-relaxed" style={{ color: "var(--muted)", maxWidth: "36ch" }}>
+                  One of my best projects so far. A training log you write like a text message.
+                </p>
+                <span className="spotlight-link text-xs tracking-widest uppercase">
+                  See the project
+                  <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M6 1v10M2 7l4 4 4-4" />
+                  </svg>
+                </span>
+              </div>
+            </a>
           </div>
         </section>
 
@@ -165,7 +152,7 @@ export default function Home() {
                 Selected <span className="accent-underline">Projects</span>
               </h2>
               <span className="text-xs tracking-widest uppercase" style={{ color: "var(--muted)" }}>
-                04 projects
+                05 projects
               </span>
             </div>
 
@@ -286,7 +273,7 @@ export default function Home() {
             </div>
 
             <p className="text-sm mt-6" style={{ color: "var(--muted)" }}>
-              Just wrapped up my second year at university, heading into the third.
+              Currently in my third year.
             </p>
           </FadeIn>
         </section>
@@ -375,10 +362,10 @@ export default function Home() {
                 fontWeight: 300,
               }}
             >
-              Have a project or a role in mind?
+              Looking for an intern for your team?
               <br />
               <span className="font-serif italic f-serif">
-                Let’s talk.
+                I’d love to hear from you.
               </span>
             </h2>
 
@@ -422,7 +409,7 @@ export default function Home() {
                 LinkedIn
               </a>
               <a
-                href="https://apps.apple.com/si/app/whereat-spin-go/id6776366819"
+                href="https://apps.apple.com/si/app/id6776366819"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-pill"
@@ -430,7 +417,7 @@ export default function Home() {
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
                   <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" />
                 </svg>
-                WhereAt on the App Store
+                KamGremo on the App Store
               </a>
             </div>
           </FadeIn>

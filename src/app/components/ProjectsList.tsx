@@ -18,37 +18,59 @@ type Project = {
   images: ProjectImage[];
   links: { label: string; href: string; appStoreBadge?: boolean }[];
   featured?: boolean;
+  badge?: string;
 };
 
 const projects: Project[] = [
   {
     number: "01",
-    title: "WhereAt",
+    title: "Recore",
+    type: "iOS App",
+    stack: "React Native · Expo · Supabase · AI",
+    featured: true,
+    badge: "Coming soon",
+    description:
+      "A training log you write like a text message. Type your sets in one line and Recore turns them into a clean record.",
+    detail:
+      "Most workout apps make you tap through forms between sets. In Recore you just type, like \"bench 3x8 80kg\", and it reads the line into sets, reps and weight. Your words stay as you wrote them.\n\nFrom that record it plans your next session. Next shows the target for each lift and explains every change, like why bench press gets one more rep this time. Progress shows how your lifts moved over the weeks.\n\nIt works offline. Everything is saved on the phone first and synced to Supabase in the background. Built with React Native and Expo, with an AI parser on the server, Apple Health, a home screen widget and subscriptions through RevenueCat. Coming to the App Store soon.",
+    tags: ["React Native", "Expo", "TypeScript", "Supabase", "SQLite", "AI", "RevenueCat"],
+    images: [
+      { src: "/projects/recore-uk-1.jpg", width: 960, height: 2081, alt: "Type your workout like a note. Recore sorts it into exercises, sets and reps." },
+      { src: "/projects/recore-uk-2.jpg", width: 960, height: 2081, alt: "Know what to lift today. Every set comes with a number to beat." },
+      { src: "/projects/recore-uk-3.jpg", width: 960, height: 2081, alt: "Watch your bench go up. Estimated 1RM and top sets for every lift." },
+      { src: "/projects/recore-uk-4.jpg", width: 960, height: 2081, alt: "Rate it in one tap. Your next session adjusts to how it felt." },
+    ],
+    links: [{ label: "Visit Website", href: "https://getrecore.app" }],
+  },
+  {
+    number: "02",
+    title: "KamGremo",
     type: "iOS App",
     stack: "React Native · Expo · Supabase",
     featured: true,
+    badge: "On the App Store",
     description:
-      "My best product by far. It kills the \"where do we go tonight?\" debate. Spin the wheel, let it decide.",
+      "An app that ends the \"where do we go tonight?\" debate. Spin the wheel alone, or open a room and spin with friends.",
     detail:
-      "WhereAt is my most complete product to date, an iOS app that helps you decide where to go based on your current vibe and location. It surfaces nearby bars, restaurants, coffee spots and outdoor hangouts from a curated base of 40+ places in Ljubljana, lets you filter by category, and when nobody can decide, you hit spin and let the app pick. Accept the suggestion, spin again, or save it for later. That simple decision loop is the core of the experience.\n\nBeyond the wheel, it ships everything a real product needs: full authentication (Apple, Google, email), a favorites system, detailed place pages with opening hours and live open/closed status, push notifications, and a personal profile with your stats.\n\nBuilt with React Native and Expo (Expo Router, strict TypeScript), styled with NativeWind v4. Supabase (Postgres + Auth) powers the backend, including a custom search_places RPC that takes the user’s location and returns ranked results with real-time availability. Analytics run through PostHog. Currently iOS-only.",
-    tags: ["React Native", "Expo", "TypeScript", "Supabase", "NativeWind", "PostHog"],
+      "KamGremo (formerly WhereAt) is an iOS app that picks where you go. It shows bars, restaurants, coffee spots and outdoor places near you in Ljubljana, and when nobody can decide, you spin the wheel and the app picks one. Go there, spin again, or save it for later.\n\nVersion 1.1 makes it a group thing. Open a room, send the link, and friends join from the browser without installing anything. Everyone strikes one place, then you spin. You can also build your own wheels, like Friday bars, and collect passport stamps for the places you actually visit. Every Thursday there is a new wheel of the week.\n\nBuilt with React Native and Expo in strict TypeScript. Supabase handles the database, sign in and the live rooms. PostHog for analytics, Sentry for crashes. The app is in English and Slovenian.",
+    tags: ["React Native", "Expo", "TypeScript", "Supabase", "PostHog", "Sentry"],
     images: [
-      { src: "/projects/whereat-1.jpg", width: 960, height: 2077 },
-      { src: "/projects/whereat-2.jpg", width: 960, height: 2077 },
-      { src: "/projects/whereat-3.jpg", width: 960, height: 2077 },
-      { src: "/projects/whereat-4.jpg", width: 960, height: 2077 },
+      { src: "/projects/kamgremo-1.jpg", width: 960, height: 2086, alt: "Home screen with tonight's pick, a restaurant shown as a ticket with its distance" },
+      { src: "/projects/kamgremo-2.jpg", width: 960, height: 2086, alt: "The wheel has picked a restaurant, with buttons to spin again or go" },
+      { src: "/projects/kamgremo-3.jpg", width: 960, height: 2086, alt: "Opening a room so friends can join from a link and spin together" },
+      { src: "/projects/kamgremo-4.jpg", width: 960, height: 2086, alt: "Onboarding screen asking \"Can't decide?\" with bar, coffee and outdoor cards" },
     ],
     links: [
       {
         label: "Download on the App Store",
-        href: "https://apps.apple.com/si/app/whereat-spin-go/id6776366819",
+        href: "https://apps.apple.com/si/app/id6776366819",
         appStoreBadge: true,
       },
       { label: "Visit Website", href: "https://whereatapp.vercel.app/" },
     ],
   },
   {
-    number: "02",
+    number: "03",
     title: "Lener",
     type: "Client Website",
     stack: "Next.js · Design",
@@ -92,7 +114,7 @@ const projects: Project[] = [
     links: [{ label: "Visit Website", href: "https://lener.si" }],
   },
   {
-    number: "03",
+    number: "04",
     title: "Trenerstvo Kovač",
     type: "Client Website",
     stack: "Next.js · Branding · SEO",
@@ -124,7 +146,7 @@ const projects: Project[] = [
     links: [{ label: "Visit Website", href: "https://trenerstvokovac.si" }],
   },
   {
-    number: "04",
+    number: "05",
     title: "Massage Booking Platform",
     type: "Web App",
     stack: "ASP.NET · C# · SQL Server",
@@ -579,17 +601,20 @@ function ProjectLinks({ project }: { project: Project }) {
   );
 }
 
-/* Flagship gets the canvas: visible by default, no accordion */
+/* App projects get the canvas: visible by default, no accordion */
 function FeaturedProject({ project }: { project: Project }) {
   const [more, setMore] = useState(false);
   const [lightbox, setLightbox] = useState<number | null>(null);
 
   return (
-    <div style={{ borderBottom: "1px solid var(--divider)", padding: "3rem 0 3.5rem" }}>
+    <div
+      id={`project-${project.title.toLowerCase()}`}
+      style={{ borderBottom: "1px solid var(--divider)", padding: "3rem 0 3.5rem", scrollMarginTop: "4rem" }}
+    >
       <div className="grid featured-grid" style={{ alignItems: "start" }}>
         {/* Left: text */}
         <div>
-          <div className="flex items-baseline flex-wrap gap-3 mb-1">
+          <div className="flex items-baseline flex-wrap gap-x-3 gap-y-2 mb-2">
             <span
               className="font-sans"
               style={{
@@ -614,19 +639,21 @@ function FeaturedProject({ project }: { project: Project }) {
             >
               {project.title}
             </h3>
-            <span
-              className="text-[11px] tracking-widest uppercase"
-              style={{
-                color: "var(--text)",
-                border: "1px solid var(--text)",
-                padding: "2px 10px",
-                borderRadius: "999px",
-                whiteSpace: "nowrap",
-                alignSelf: "center",
-              }}
-            >
-              Flagship
-            </span>
+            {project.badge && (
+              <span
+                className="text-[11px] tracking-widest uppercase"
+                style={{
+                  color: project.badge === "Coming soon" ? "var(--muted)" : "var(--text)",
+                  border: `1px solid ${project.badge === "Coming soon" ? "var(--divider)" : "var(--text)"}`,
+                  padding: "2px 10px",
+                  borderRadius: "999px",
+                  whiteSpace: "nowrap",
+                  alignSelf: "center",
+                }}
+              >
+                {project.badge}
+              </span>
+            )}
           </div>
 
           <p
@@ -670,7 +697,7 @@ function FeaturedProject({ project }: { project: Project }) {
             type="button"
             className="row-btn text-xs tracking-widest uppercase"
             aria-expanded={more}
-            aria-controls="featured-detail"
+            aria-controls={`featured-detail-${project.number}`}
             onClick={() => setMore(!more)}
             style={{
               color: "var(--muted)",
@@ -691,10 +718,10 @@ function FeaturedProject({ project }: { project: Project }) {
             >
               +
             </span>
-            {more ? "Show less" : "More about WhereAt"}
+            {more ? "Show less" : `More about ${project.title}`}
           </button>
 
-          <div id="featured-detail" className={`reveal${more ? " open" : ""}`}>
+          <div id={`featured-detail-${project.number}`} className={`reveal${more ? " open" : ""}`}>
             <div>
               <div style={{ paddingTop: "1.25rem" }}>
                 {project.detail.split("\n\n").map((para, i, arr) => (
@@ -743,7 +770,7 @@ function FeaturedProject({ project }: { project: Project }) {
                 width={img.width}
                 height={img.height}
                 sizes="130px"
-                priority={i < 2}
+                priority={project.number === "01" && i < 2}
                 style={{
                   width: "clamp(104px, 10.5vw, 124px)",
                   height: "auto",
@@ -771,7 +798,7 @@ function FeaturedProject({ project }: { project: Project }) {
 
 export default function ProjectsList() {
   const [open, setOpen] = useState<string | null>(null);
-  const featured = projects.find((p) => p.featured);
+  const featured = projects.filter((p) => p.featured);
   const rest = projects.filter((p) => !p.featured);
 
   return (
@@ -781,7 +808,9 @@ export default function ProjectsList() {
         .gallery-thumb:hover .gallery-overlay { opacity: 1 !important; }
       `}</style>
 
-      {featured && <FeaturedProject project={featured} />}
+      {featured.map((project) => (
+        <FeaturedProject key={project.number} project={project} />
+      ))}
 
       <div>
         {rest.map((project) => {

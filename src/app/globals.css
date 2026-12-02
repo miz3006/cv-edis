@@ -40,6 +40,7 @@ body::before {
 
 /* Soft monochrome washes behind the hero */
 .hero-wash {
+  overflow-x: clip;
   background:
     radial-gradient(ellipse 70% 55% at 78% 30%, rgba(17, 17, 17, 0.045), transparent 65%),
     radial-gradient(ellipse 60% 50% at 12% 90%, rgba(17, 17, 17, 0.03), transparent 60%);
@@ -130,19 +131,8 @@ html.with-loader .loading-screen {
 .hero-enter-3 {
   animation-delay: 260ms;
 }
-
-@keyframes portrait-in {
-  from {
-    opacity: 0;
-    transform: scale(0.965);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-.hero-portrait-enter {
-  animation: portrait-in 900ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+.hero-enter-4 {
+  animation-delay: 340ms;
 }
 
 @keyframes nav-in {
@@ -168,8 +158,8 @@ html.with-loader .hero-enter-2 {
 html.with-loader .hero-enter-3 {
   animation-delay: 710ms;
 }
-html.with-loader .hero-portrait-enter {
-  animation-delay: 600ms;
+html.with-loader .hero-enter-4 {
+  animation-delay: 790ms;
 }
 html.with-loader .nav-enter {
   animation-delay: 500ms;
@@ -178,25 +168,102 @@ html.with-loader .accent-underline-draw {
   animation-delay: 1250ms;
 }
 
-/* Mobile hero portrait: same circle motif as the desktop composition */
-.hero-portrait-mobile {
-  width: 112px;
-  height: 112px;
-  border-radius: 50%;
-  background: #111111;
-  overflow: hidden;
-  margin-bottom: 2rem;
+/* Hero: text left, Recore spotlight right; stacked on phones */
+.hero-layout {
+  grid-template-columns: 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .hero-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 4rem;
+  }
 }
 
-/* Phone landscape: too little vertical room, hide the portrait entirely */
-@media (orientation: landscape) and (max-height: 500px) {
-  .hero-portrait-mobile,
-  .hero-portrait-enter {
-    display: none !important;
+.hero-langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 1.75rem;
+}
+.hero-langs li {
+  font-size: 0.75rem;
+  color: var(--muted);
+  border: 1px solid var(--divider);
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.spotlight {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  text-decoration: none;
+  color: inherit;
+}
+.spotlight-phones {
+  position: relative;
+  width: min(92%, 440px);
+  aspect-ratio: 440 / 400;
+}
+.spotlight-phone {
+  position: absolute;
+  bottom: 0;
+  width: 43%;
+  height: auto;
+  border-radius: 20px;
+  border: 1px solid var(--divider);
+  box-shadow: 0 24px 48px -20px rgba(17, 17, 17, 0.22);
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.phone-center {
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+.phone-left {
+  left: 2%;
+  transform: rotate(-7deg) translateY(-4%);
+  transform-origin: bottom right;
+  z-index: 1;
+}
+.phone-right {
+  right: 2%;
+  transform: rotate(7deg) translateY(-4%);
+  transform-origin: bottom left;
+  z-index: 1;
+}
+@media (hover: hover) {
+  .spotlight:hover .phone-center {
+    transform: translateX(-50%) translateY(-8px);
   }
-  .hero-grid {
-    grid-template-columns: 1fr !important;
+  .spotlight:hover .phone-left {
+    transform: rotate(-10deg) translateY(-4%) translateX(-6px);
   }
+  .spotlight:hover .phone-right {
+    transform: rotate(10deg) translateY(-4%) translateX(6px);
+  }
+}
+.spotlight-caption {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.spotlight-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 1rem;
+  color: var(--text);
+  border-bottom: 1px solid var(--text);
+  padding-bottom: 2px;
+}
+.spotlight:focus-visible {
+  outline-offset: 8px;
 }
 
 a:focus-visible,

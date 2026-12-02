@@ -24,13 +24,13 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://edismizic.com"),
   title: "Edis Mizić · Developer",
   description:
-    "CS student from Ljubljana building web and mobile apps. Creator of WhereAt. React Native, Next.js, Supabase, TypeScript.",
+    "Computer science student from Ljubljana looking for an internship. Builds web and mobile apps, creator of KamGremo and Recore. TypeScript, React Native, Next.js, Java, Python, C, SQL.",
   keywords: ["Edis Mizić", "developer", "portfolio", "React Native", "Next.js", "Ljubljana"],
   authors: [{ name: "Edis Mizić" }],
   openGraph: {
     title: "Edis Mizić · Developer",
     description:
-      "CS student from Ljubljana building web and mobile apps. Creator of WhereAt. React Native, Next.js, Supabase, TypeScript.",
+      "Computer science student from Ljubljana looking for an internship. Builds web and mobile apps, creator of KamGremo and Recore. TypeScript, React Native, Next.js, Java, Python, C, SQL.",
     url: "https://edismizic.com",
     siteName: "Edis Mizić",
     locale: "en_US",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Edis Mizić · Developer",
     description:
-      "CS student from Ljubljana building web and mobile apps. Creator of WhereAt. React Native, Next.js, Supabase, TypeScript.",
+      "Computer science student from Ljubljana looking for an internship. Builds web and mobile apps, creator of KamGremo and Recore. TypeScript, React Native, Next.js, Java, Python, C, SQL.",
     images: ["/og.jpg"],
   },
   robots: {
@@ -68,7 +68,7 @@ const personJsonLd = {
   sameAs: [
     "https://github.com/miz3006",
     "https://www.linkedin.com/in/edismizic/",
-    "https://apps.apple.com/si/app/whereat-spin-go/id6776366819",
+    "https://apps.apple.com/si/app/id6776366819",
   ],
   affiliation: {
     "@type": "CollegeOrUniversity",
