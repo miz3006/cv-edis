@@ -21,7 +21,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://edismizic.com"),
+  metadataBase: new URL("https://www.edismizic.si"),
   title: "Edis Mizić · Developer",
   description:
     "Computer science student from Ljubljana looking for an internship. Builds web and mobile apps, creator of KamGremo and Recore. TypeScript, React Native, Next.js, Java, Python, C, SQL.",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     title: "Edis Mizić · Developer",
     description:
       "Computer science student from Ljubljana looking for an internship. Builds web and mobile apps, creator of KamGremo and Recore. TypeScript, React Native, Next.js, Java, Python, C, SQL.",
-    url: "https://edismizic.com",
+    url: "https://www.edismizic.si",
     siteName: "Edis Mizić",
     locale: "en_US",
     type: "website",
@@ -61,7 +61,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Edis Mizić",
-  url: "https://edismizic.com",
+  url: "https://www.edismizic.si",
   jobTitle: "Web & Mobile Developer",
   address: { "@type": "PostalAddress", addressLocality: "Ljubljana", addressCountry: "SI" },
   email: "mailto:edismizic12@gmail.com",
